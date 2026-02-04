@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Валентинка</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  background: url("1.png") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 1s;
+}
+
+.modal {
+  width: 920px;
+  height: 920px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 1;
+}
+
+.modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("heart.png") center / contain no-repeat;
+  opacity: 0.6; /* прозорість тільки для фону */
+  z-index: 0;
+}
+
+.content, .buttons, .counter {
+  position: relative;
+  z-index: 1;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+}
+
+@keyframes glowText {
+  0%, 100% { text-shadow: 2px 2px 6px rgba(0,0,0,0.7), 0 0 15px rgba(255, 0, 50, 0.5); }
+  50% { text-shadow: 2px 2px 8px rgba(0,0,0,0.7), 0 0 25px rgba(255, 0, 50, 0.8); }
+}
+
+.content h1 {
+  font-family: 'Lobster', cursive;
+  font-size: 72px;       /* великий */
+  font-weight: 700;
+  color: #bd131398;      /* бордово-коричневий з прозорістю */
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.7), 0 0 15px rgba(255,79,79,0.6);
+  margin: 0;
+}
+
+.content p {
+  font-family: 'Lobster', cursive;
+  font-size: 56px;       /* трохи менший за h1 */
+  font-weight: 700;
+  color: #86444498;      /* трохи світліший бордово-коричневий */
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.6), 0 0 12px rgba(255,110,110,0.6);
+  margin: 10px 0 0 0;
+}
+
+.content .main-text {
+  font-family: 'Lobster', cursive;
+  font-size: 56px;
+  font-weight: 700;
+  color: #7a4545cc;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.6), 0 0 12px rgba(255,110,110,0.6);
+  margin: 10px 0 20px 0;
+}
+
+.content .sub-text {
+  font-family: 'Lobster', cursive;
+  font-size: 40px;   /* трохи менший */
+  font-weight: 700;
+  color: #9a5a5acc;
+  text-shadow: 1px 1px 8px rgba(0,0,0,0.5), 0 0 10px rgba(255,140,140,0.5);
+  margin: 20px 0 0 0; /* збільшуємо відступ зверху */
+}
+
+
+.buttons { display: flex; 
+  justify-content: center; 
+  gap: 20px; 
+  margin-bottom: 280px; 
+  margin-top: 20px; 
+  position: relative; /* додано */ }
+
+.modal button {
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  color: #fff;
+  background: rgba(120, 40, 40, 0.7);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  color: rgba(120, 60, 40, 0.363); /* коричневий + прозорість */
+  animation: floatHeart 2.5s ease-out forwards;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+/* Так */
+#yesBtn {
+  background: rgba(160, 50, 50, 0.7);
+}
+#yesBtn:hover {
+  background: rgba(180, 60, 60, 0.85);
+  transform: translateY(-2px);
+}
+
+/* Ні */
+#noBtn {
+  background: rgba(80, 30, 30, 0.7);
+}
+#noBtn:hover {
+  background: rgba(100, 40, 40, 0.85);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.heart-light {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(rgba(68, 14, 14, 0.568), transparent 75%);
+  clip-path: polygon(
+    50% 15%, 61% 0%, 80% 0%, 100% 20%, 
+    100% 45%, 75% 80%, 50% 100%, 
+    25% 80%, 0% 45%, 0% 20%, 20% 0%, 39% 0%
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  left: 0;
+  top: 0;
+}
+
+
+.photo {
+  position: absolute;
+  inset: 0;
+  background: url("photo.png") center / contain no-repeat;
+  opacity: 0.35;
+  display: none;
+  z-index: 1;
+}
+
+.counter {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  z-index: 3;
+}
+
+.kiss {
+  position: absolute;
+  z-index: 2; /* вище ::before */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+  will-change: transform, opacity; /* підказка браузеру для плавності */
+}
+
+@keyframes fly {
+  from { transform: translateY(0); opacity:.6; }
+  to { transform: translateY(-120vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="modal">
+  <div class="photo"></div>
+
+  <div class="content">
+    <h1>Наталя!!!!</h1>
+    <p id="mainText">ти супер!!!!</p>
+      <p class="sub-text" id="dynamicText"></p> <!-- нижній динамічний текст -->
+  </div>
+
+  <div class="buttons" id="panel">
+    <button id="yesBtn" onclick="spawnHearts()">💗 Та</button>
+    <button id="noBtn" onclick="noAction()">Нє</button>
+  </div>
+
+<!-- всередині .modal додай після .content -->
+<!-- всередині .modal, після .content -->
+<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+
+<div id="bigMessage" style="
+  position: fixed;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Lobster', cursive;
+  font-size: 72px;
+  font-weight: 700;
+  color: #5c3535ce;
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.7), 0 0 15px rgba(255, 79, 79, 0.6);
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+  z-index: 9999;
+  text-align: center;
+">Ой, шось пішло не так, давай ще раз!</div>
+
+
+  <div class="counter" id="counter"></div>
+</div>
+
+<script>
+let yesClicks = 0;
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const text = document.getElementById("mainText");
+let escapes = 0; 
+const maxEscapes = 330; 
+let speedFactor = 8; 
+let btnX = yesBtn.getBoundingClientRect().left;
+let btnY = yesBtn.getBoundingClientRect().top;
+
+const messages = [
+  "ти точно впевнена? 😏",
+  "плакі - плакі 😂",
+];
+const dynamicText = document.getElementById("dynamicText");
+
+const images = ["fa.png","fe.png","fi.png","lox.png", "fafa.jpg","he.jpg","shn.jpg"];
+
+function updateMessage(){
+  const index = Math.min(Math.floor(escapes/30), messages.length-1);
+  dynamicText.textContent = messages[index];
+}
+
+// Логіка втечі кнопки
+document.addEventListener("mousemove", (e) => {
+  if (escapes >= maxEscapes) return;
+
+  const btnW = yesBtn.offsetWidth;
+  const btnH = yesBtn.offsetHeight;
+
+  const dx = (btnX + btnW / 2) - e.clientX;
+  const dy = (btnY + btnH / 2) - e.clientY;
+  const dist = Math.hypot(dx, dy);
+
+  if (dist > 180) return;
+
+  escapes++;
+  const instantBoost = 22;
+  updateMessage();
+
+  speedFactor += 0.06;
+
+  btnX += (dx / dist) * (instantBoost + speedFactor);
+  btnY += (dy / dist) * (instantBoost + speedFactor);
+
+  const maxX = window.innerWidth - btnW - 10;
+  const maxY = window.innerHeight - btnH - 10;
+
+  btnX = Math.max(10, Math.min(btnX, maxX));
+  btnY = Math.max(10, Math.min(btnY, maxY));
+
+  yesBtn.style.left = btnX + "px";
+  yesBtn.style.top = btnY + "px";
+  yesBtn.style.transition = "left 0.05s linear, top 0.05s linear";
+});
+
+function noAction() {
+  // Ховаємо кнопку "Нє" і підказку
+  const noBtn = document.getElementById("noBtn");
+  noBtn.style.display = "none";
+
+  const yesBtn = document.getElementById("yesBtn");
+  yesBtn.style.display = "inline-block";
+
+  const content = document.querySelector(".content");
+  const texts = content.querySelectorAll("h1, p");
+  texts.forEach(el => el.style.opacity = 0);
+
+  const bigMessage = document.getElementById("bigMessage");
+  bigMessage.textContent = "як... нє?😿";
+  bigMessage.style.fontSize = "96px";
+  bigMessage.style.opacity = 1;
+
+  setTimeout(() => bigMessage.style.opacity = 0, 4000);
+
+  // ---- Вставка твоїх анімаційних зображень ----
+  const animImages = [images[0], images[1]]; 
+  let delay = 0;
+
+  animImages.forEach((src, index) => {
+    setTimeout(() => {
+      const img = document.createElement("div");
+      img.style.position = "absolute";
+      img.style.left = "50%";
+      img.style.top = "50%";
+      img.style.transform = "translate(-50%, -50%)";
+      img.style.background = `url(${src}) center / contain no-repeat`;
+      img.style.width = "300px";
+      img.style.height = "300px";
+      img.style.opacity = "0";
+      img.style.transition = "opacity 0.6s";
+      document.querySelector(".modal").appendChild(img);
+
+      setTimeout(() => img.style.opacity = "1", 50);
+      setTimeout(() => {
+        img.style.opacity = "0";
+        setTimeout(() => img.remove(), 600);
+
+        if(index === 1){
+          // запуск другої серії картинок
+          const sequence = [images[2], images[3], images[5], images[6], images[7]];
+          let seqDelay = 0;
+
+          sequence.forEach(src2 => {
+            setTimeout(() => {
+              const im = document.createElement("div");
+              im.style.position = "fixed";
+              im.style.left = Math.random() * (window.innerWidth - 250) + "px";
+              im.style.top = Math.random() * (window.innerHeight - 250) + "px";
+              im.style.width = "250px";
+              im.style.height = "250px";
+              im.style.background = `url(${src2}) center / contain no-repeat`;
+              im.style.opacity = "0";
+              im.style.transform = "scale(0.5)";
+              im.style.transition = "opacity 1s, transform 2s";
+              im.style.zIndex = "9999";
+              document.body.appendChild(im);
+
+              setTimeout(()=>{ 
+                im.style.opacity="1"; 
+                im.style.transform="scale(1.5)"; 
+              },50);
+              setTimeout(()=>{ 
+                im.style.opacity="0"; 
+                setTimeout(()=>im.remove(),1000); 
+              },3000);
+
+              // Після останньої картинки затемнюємо екран
+              if(src2 === sequence[sequence.length-1]){
+                setTimeout(() => {
+                  const overlay = document.createElement("div");
+                  overlay.style.position = "fixed";
+                  overlay.style.top = "0";
+                  overlay.style.left = "0";
+                  overlay.style.width = "100%";
+                  overlay.style.height = "100%";
+                  overlay.style.background = "rgba(0,0,0,0.85)";
+                  overlay.style.zIndex = "99999";
+                  overlay.style.transition = "opacity 1s";
+                  overlay.style.opacity = "0";
+                  document.body.appendChild(overlay);
+                  setTimeout(()=>overlay.style.opacity="1", 50);
+                }, 3500); // почекаємо поки остання картинка зникне
+              }
+
+            }, seqDelay);
+            seqDelay += 1200;
+          });
+        }
+
+      }, 1000);
+    }, delay);
+
+    delay += 1200;
+  });
+}
+
+
+const heartLight = document.createElement("div");
+heartLight.className = "heart-light";
+document.body.appendChild(heartLight);
+
+document.addEventListener("mousemove", e => {
+  heartLight.style.left = e.clientX + "px";
+  heartLight.style.top = e.clientY + "px";
+});
+
+
+
+let lastSpawn = 0;
+
+if (yesBtn.style.position !== "fixed") {
+  const rect = yesBtn.getBoundingClientRect();
+  yesBtn.style.position = "fixed";
+  yesBtn.style.left = rect.left + "px";
+  yesBtn.style.top = rect.top + "px";
+}
+
+
+document.addEventListener("mousemove", e => {
+  const now = Date.now();
+  if (now - lastSpawn < 50) return; // інтервал між появами (150мс)
+  lastSpawn = now;
+
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "❤"; // можна замінити на 💖
+
+  // випадковий розмір
+  const size = 13 + Math.random() * 26;
+  heart.style.fontSize = size + "px";
+
+  // позиція біля курсора
+  heart.style.left = e.clientX + "px";
+  heart.style.top = e.clientY + "px";
+
+  // випадковий кут
+  heart.style.transform = `rotate(${Math.random()*360}deg)`;
+
+  document.body.appendChild(heart);
+
+  // видалення після анімації
+  setTimeout(() => heart.remove(), 2500);
+});
+
+function coverScreenWithKisses() {
+  const kisses = ["kiss1.png", "kiss2.png"];
+  const total = 60; // менше для плавності
+
+  for (let i = 0; i < total; i++) {
+    const kiss = document.createElement("div");
+    kiss.className = "kiss";
+
+    const size = 40 + Math.random() * 100;
+    kiss.style.width = size + "px";
+    kiss.style.height = size + "px";
+
+    kiss.style.left = Math.random() * (window.innerWidth - size) + "px";
+    kiss.style.top = Math.random() * (window.innerHeight - size) + "px";
+
+    kiss.style.backgroundImage = `url(${kisses[Math.floor(Math.random() * kisses.length)]})`;
+    kiss.style.opacity = 0;
+    kiss.style.transform = "scale(0.5)";
+
+    document.body.appendChild(kiss);
+
+    // плавна поява
+    setTimeout(() => {
+      kiss.style.opacity = 0.5 + Math.random() * 0.3;
+      kiss.style.transform = "scale(1)";
+    }, i * 50); // збільшений інтервал
+
+    // зникають
+    setTimeout(() => {
+      kiss.style.opacity = 0;
+      setTimeout(() => kiss.remove(), 800);
+    }, 4000 + Math.random() * 2000);
+  }
+}
+
+function spawnHearts() {
+  yesClicks++;
+
+  const content = document.querySelector(".content"); // основний блок
+  const bigMessage = document.getElementById("bigMessage");
+
+  if (yesClicks === 1) {
+    const hearts = ["🤎","🖤"];
+    for (let i = 0; i < 14; i++) {
+      const heart = document.createElement("div");
+      heart.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      heart.style.position = "fixed";
+      heart.style.left = Math.random()*100+"vw";
+      heart.style.bottom = "-60px";
+      heart.style.fontSize = 70+Math.random()*50+"px";
+      heart.style.animation = `fly ${4+Math.random()*2}s linear forwards`;
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),6000);
+    }
+
+    // Ховаємо тільки текст всередині content, але не кнопки
+    const texts = content.querySelectorAll("h1, p");
+    texts.forEach(el => el.style.opacity = 0);
+
+    // Велике повідомлення через 1 секунду
+    setTimeout(() => {
+      bigMessage.textContent = "Ой, шось пішло не так, давай ще раз!";
+      bigMessage.style.opacity = 1;
+
+      setTimeout(() => bigMessage.style.opacity = 0, 3000);
+    }, 1000);
+  }
+
+  if (yesClicks >= 2) {
+    // другий раз — велике кохаю
+    bigMessage.textContent = "цьом";
+    bigMessage.style.fontSize = "96px";
+    bigMessage.style.opacity = 1;
+
+    coverScreenWithKisses();
+  }
+}
+
+
+</script>
+
+</body>
+</html>
